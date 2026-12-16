@@ -14,7 +14,7 @@ QBR: Quarterly Business Review
 ITT: Invitation to Tender
 PQQ: Pre-Qualification Questionnaire
 Framework: Pre-approved supplier list — clients call off contracts directly
-CRM stages used by Equans: [list the actual stage names from the CRM data]
+CRM stages used by the company: [list the actual stage names from the CRM data]
 Service line codes: [list any codes used in the data and what they mean]
 Account status values: [list exact values — Active, Dormant etc.]
 Win/Loss reason codes: [list any codes in the data]

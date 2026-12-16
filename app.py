@@ -1,5 +1,5 @@
 """
-app.py — Streamlit entry point for the Equans CRM Analytics Agent (Modules 9–14, integrated).
+app.py — Streamlit entry point for the CRM Analytics Agent (Modules 9–14, integrated).
 
 Five tabs: Chat · Weekly Agenda · Data Explorer · Insights Dashboard · History
 All query results flow through: DataLoader → QueryEngine → SelfImprover → TrackerDB → render_answer().
@@ -495,10 +495,10 @@ def _export_dashboard_html(dfs: dict[str, pd.DataFrame]) -> Path:
     ts = datetime.now().strftime("%d %B %Y %H:%M")
     html = (
         f'<!DOCTYPE html><html><head><meta charset="utf-8">'
-        f'<title>Equans CRM Dashboard — {ts}</title>'
+        f'<title>CRM Dashboard — {ts}</title>'
         f'<style>body{{font-family:sans-serif;padding:20px;background:#f8fafc;}}'
         f'h1{{color:#1e293b;}}h3{{color:#475569;}}</style></head><body>'
-        f'<h1>Equans CRM Analytics Dashboard</h1>'
+        f'<h1>CRM Analytics Dashboard</h1>'
         f'<p>Exported: {ts} &nbsp;|&nbsp; <em>Print this page (Ctrl+P) to save as PDF</em></p>'
         f'<hr><h2>KPI Summary</h2>{kpi_section}'
         f'<h2>Charts</h2>'
@@ -1779,7 +1779,7 @@ def main() -> None:
     _apply_theme()
     _render_sidebar(cfg)
 
-    st.title(f"📊 {cfg.get('ui', {}).get('page_title', 'Equans CRM Analytics Agent')}")
+    st.title(f"📊 {cfg.get('ui', {}).get('page_title', 'CRM Analytics Agent')}")
     st.caption("100% local · no data leaves this machine")
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs([

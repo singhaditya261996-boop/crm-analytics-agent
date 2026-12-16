@@ -738,7 +738,7 @@ class SessionExporter:
         # Cover
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = p.add_run(f"Equans CRM Analytics — {title}")
+        run = p.add_run(f"CRM Analytics — {title}")
         run.bold = True
         run.font.size = Pt(22)
         run.font.color.rgb = _rgb(_NAVY)
@@ -868,7 +868,7 @@ class SessionExporter:
         # Cover
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        run = p.add_run("Equans CRM — Actions & Priorities")
+        run = p.add_run("CRM — Actions & Priorities")
         run.bold = True
         run.font.size = Pt(22)
         run.font.color.rgb = _rgb(_NAVY)

@@ -1,16 +1,16 @@
-EQUANS — Company Overview
-[Team to fill in — suggested content below]
+Company Overview
+[Template: replace the bracketed lines with your own company details]
 
 Company background:
-- [Parent company, history, UK presence]
+- [Ownership, history, UK presence]
 - [Number of employees, UK revenue, key geographies]
 
 Core service lines:
-- [List Equans UK service lines]
+- [List the company's service lines]
 - [Which are highest margin, highest volume]
 
 Key sectors served:
-- [Which client sectors does Equans focus on]
+- [Which client sectors does the company focus on]
 - [Any sector exclusions or specialisms]
 
 Typical deal profile:
@@ -18,13 +18,13 @@ Typical deal profile:
 - [Typical contract length]
 - [Typical procurement route]
 
-Strategic priorities (current engagement context):
-- [What Equans has told you about their growth targets]
+Strategic priorities :
+- [Growth targets]
 - [Which service lines or sectors they want to grow]
 - [Any accounts they've flagged as strategic]
 
 Known strengths:
-- [Where Equans consistently wins and why]
+- [Where the company consistently wins and why]
 
 Known weaknesses / areas for improvement:
 - [Where they lose deals and why]
