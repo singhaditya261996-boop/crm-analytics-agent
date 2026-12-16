@@ -715,7 +715,7 @@ def render_answer(result: QueryResult, *, expanded_rec: bool = True) -> None:
 
     # ── S7: Benchmark callout ───────────────────────────────────────────────
     if result.benchmark_used:
-        st.info("📊 Benchmarked against FM sector data (BIFM 2024)")
+        st.info("📊 Compared with illustrative FM benchmarks (not from a published survey)")
 
     # ── S8: Quality badge + iteration history ────────────────────────────────
     if result.final_score > 0:

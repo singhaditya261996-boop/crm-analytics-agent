@@ -1,21 +1,21 @@
-STRATEGIC PRIORITIES — Current Engagement Context
+STRATEGIC PRIORITIES
 
-[Team updates this after every client call]
+[Template: update as priorities change]
 
-Engagement objective:
+Sales objective:
 [What the company wants to achieve with its CRM data]
 
-Key questions client wants answered:
-[List the strategic questions raised by the client]
+Key questions to answer:
+[The strategic questions the leadership team is asking]
 
 Accounts flagged as strategically important:
-[Any specific accounts mentioned by name]
+[Any specific accounts]
 
 Service lines being prioritised for growth:
-[Which service lines does the client want to grow]
+[Which service lines the company wants to grow]
 
-Known data issues acknowledged by client:
-[Any data quality problems the client has admitted]
+Known data issues:
+[Data quality problems already identified]
 
-Decisions made in previous meetings:
+Decisions made:
 [Running log of agreed actions and decisions]
