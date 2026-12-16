@@ -1,4 +1,4 @@
-# Equans CRM Analytics Agent
+# CRM Analytics Agent for Facilities Management
 
 A fully local, offline AI-powered analytics assistant for CRM data — built with Streamlit, Ollama, and pandas.
 **No data leaves the machine. No paid APIs required.**

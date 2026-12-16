@@ -1,7 +1,7 @@
 """
 knowledge/scraper.py — Weekly FM industry intelligence scraper (Module 15).
 
-Pulls articles from Equans news and competitor press releases using Playwright
+Pulls articles from competitor press releases using Playwright
 (headless browser), embeds them into chromadb via KnowledgeManager, and
 schedules weekly runs via APScheduler.
 
@@ -32,13 +32,6 @@ logger = logging.getLogger(__name__)
 # ── Source registry ────────────────────────────────────────────────────────────
 
 SCRAPE_SOURCES: dict[str, dict] = {
-    "equans_news": {
-        "url": "https://www.equans.co.uk/news",
-        "type": "equans",
-        "company": "Equans",
-        "max_articles": 10,
-        "save_dir": "equans_news",
-    },
     "mitie_news": {
         "url": "https://www.mitie.com/media/news",
         "type": "competitor",

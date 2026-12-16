@@ -33,7 +33,7 @@ exports:
   log_llm_calls: true
 
 ui:
-  page_title: Equans CRM Analytics Agent
+  page_title: CRM Analytics Agent
   theme: dark
 
 tracker:

@@ -99,7 +99,7 @@ RUBRIC_WEIGHTS: dict[str, dict[str, int]] = {
 
 _CRITIC_SYSTEM = """\
 You are a rigorous senior data analyst reviewing an AI-generated CRM analysis \
-for a consulting engagement.
+for a facilities management sales team.
 
 Intent type: {intent_type}
 

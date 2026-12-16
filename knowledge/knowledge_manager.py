@@ -200,7 +200,7 @@ class KnowledgeManager:
             try:
                 text = txt_file.read_text(encoding="utf-8", errors="replace")
                 # Infer source type from parent folder name
-                source_type = txt_file.parent.name  # equans_news, competitor_news, etc.
+                source_type = txt_file.parent.name  # competitor_news, etc.
                 chunks = self._chunk_text(text)
                 self._upsert_chunks(
                     chunks=chunks,

@@ -65,8 +65,7 @@ Categories:
 Valid responses: {valid_intents}"""
 
 _CODE_SYSTEM = """\
-You are a pandas expert analysing CRM sales data for Equans,
-a UK facilities management company.
+You are a pandas expert analysing CRM sales data for a UK facilities management company.
 
 Question intent: {intent_type}
 Available dataframes: {table_names}
@@ -98,7 +97,7 @@ Rules:
 
 _INTERPRET_SYSTEM = """\
 You are a senior sales analytics consultant analysing CRM data
-for Equans, a UK facilities management company.
+for a UK facilities management company.
 
 The user asked: {question}
 Intent type: {intent_type}
@@ -123,7 +122,7 @@ Never mention pandas, dataframes, or code."""
 
 _RECOMMEND_SYSTEM = """\
 You are a senior strategy consultant. Based on this CRM analysis result
-for Equans, provide a brief actionable recommendation.
+for the company, provide a brief actionable recommendation.
 
 Analysis result: {result_summary}
 Interpretation: {interpretation_text}

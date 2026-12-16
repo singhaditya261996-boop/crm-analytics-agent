@@ -94,7 +94,7 @@ def engine(sales_df, tmp_path) -> QueryEngine:
 
 @pytest.fixture()
 def benchmark_yaml(tmp_path) -> Path:
-    content = """win_rate:\n  fm_median: "28% (BIFM 2024)"\nsales_cycle_days:\n  median: "84 days"\n"""
+    content = """win_rate:\n  fm_median: "28% (illustrative)"\nsales_cycle_days:\n  median: "84 days"\n"""
     p = tmp_path / "benchmarks.yaml"
     p.write_text(content)
     return p
