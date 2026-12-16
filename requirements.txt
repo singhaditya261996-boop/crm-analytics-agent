@@ -46,3 +46,4 @@ playwright>=1.44.0             # Headless browser for competitor news scraping
 pytest>=8.2.0
 pytest-cov>=5.0.0
 faker>=25.0.0                  # Synthetic CRM data for tests
+watchdog>=4.0

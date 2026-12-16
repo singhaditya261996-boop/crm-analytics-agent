@@ -11,7 +11,7 @@ groq:
   model: llama-3.3-70b-versatile
   enabled: true
 
-llm_provider: groq   # ollama | groq
+llm_provider: ollama   # ollama (local, default) | groq (optional cloud fallback; sends prompts off-machine)
 
 data:
   upload_folder: data/uploads/
