@@ -99,6 +99,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.delenv("LLM_PROVIDER", raising=False)
     c = LLMClient(provider="ollama")
     c._log_path = tmp_path / "llm_log.jsonl"
+    c._groq_fallback = True  # most tests below exercise the opted-in path
     return c
 
 
@@ -335,6 +336,28 @@ class TestComplete:
 
 
 # ─── TestCompleteWithSchema ───────────────────────────────────────────────────
+
+
+class TestLocalMeansLocal:
+    def test_fallback_is_off_by_default(self, monkeypatch):
+        monkeypatch.delenv("LLM_PROVIDER", raising=False)
+        assert LLMClient()._groq_fallback is False
+
+    def test_ollama_failure_sends_nothing_to_groq(self, client):
+        client._groq_fallback = False
+        client._ollama_available = False
+        groq = AsyncMock()
+        with patch.object(client, "_groq_complete", groq):
+            with pytest.raises(RuntimeError, match="Nothing was sent to the cloud"):
+                asyncio.run(client.complete("s", "u"))
+        groq.assert_not_called()
+
+    def test_choosing_groq_skips_ollama(self, client):
+        client.provider = "groq"
+        ollama = AsyncMock()
+        with patch.object(client, "_ollama_complete", ollama):
+            assert asyncio.run(client.complete("s", "u")) == "groq_async_reply"
+        ollama.assert_not_called()
 
 
 class TestCompleteWithSchema:

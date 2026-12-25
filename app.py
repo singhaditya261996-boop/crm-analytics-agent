@@ -101,7 +101,7 @@ _SS_DEFAULTS: dict[str, Any] = {
     "data_updates":           0,
     "file_hashes":            {},
     "dark_mode":              True,
-    "llm_provider":           "ollama",
+    "llm_provider":           LLMClient().provider,
     "engine":                 None,
     "chart_gen":              None,
     "settings":               {},
@@ -285,7 +285,7 @@ def _load_files_from_paths(paths: list[Path], cfg: dict) -> None:
 
 def _get_engine(cfg: dict) -> QueryEngine:
     if st.session_state.engine is None:
-        llm = LLMClient()
+        llm = LLMClient(provider=st.session_state.llm_provider)
 
         # Run Ollama startup check once per session (Module 14)
         if not st.session_state._ollama_checked:
@@ -337,7 +337,7 @@ def _get_engine(cfg: dict) -> QueryEngine:
 
 def _get_chart_gen(cfg: dict) -> ChartGenerator:
     if st.session_state.chart_gen is None:
-        llm = LLMClient()
+        llm = LLMClient(provider=st.session_state.llm_provider)
         st.session_state.chart_gen = ChartGenerator(
             llm_client=llm,
             exports_dir=Path("exports"),
@@ -751,7 +751,7 @@ def render_answer(result: QueryResult, *, expanded_rec: bool = True) -> None:
 
 def _get_exporter(cfg: dict) -> SessionExporter:
     """Return a SessionExporter wired to an LLMClient when data is loaded."""
-    llm = LLMClient() if st.session_state.dataframes else None
+    llm = LLMClient(provider=st.session_state.llm_provider) if st.session_state.dataframes else None
     return SessionExporter(exports_dir=Path("exports"), llm_client=llm)
 
 

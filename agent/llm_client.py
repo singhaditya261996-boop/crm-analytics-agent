@@ -103,6 +103,8 @@ class LLMClient:
         )
         self._groq_model: str = groq_cfg.get("model", "llama-3.1-70b-versatile")
         self._groq_enabled: bool = bool(groq_cfg.get("enabled", True))
+        # Sending prompts off-machine is opt-in, even when Ollama fails.
+        self._groq_fallback: bool = bool(groq_cfg.get("fallback", False))
 
         # Logging
         self._log_calls: bool = bool(exports_cfg.get("log_llm_calls", True))
@@ -150,7 +152,7 @@ class LLMClient:
                 "║  Please start it:  ollama serve                          ║\n"
                 f"║  Expected URL:     {url_field}║\n"
                 "║                                                          ║\n"
-                "║  Groq fallback will be used if GROQ_API_KEY is set.      ║\n"
+                "║  Nothing is sent to Groq unless you opt in.             ║\n"
                 "╚══════════════════════════════════════════════════════════╝\n"
             )
             print(msg)
@@ -167,8 +169,9 @@ class LLMClient:
         """
         Send a system + user prompt pair and return the assistant reply.
 
-        Tries Ollama first; falls back to Groq on any error or when Ollama
-        has been marked unavailable by ``startup_check``.
+        With provider ``groq``, calls Groq only. With provider ``ollama``,
+        prompts stay on this machine unless ``groq.fallback`` is true in
+        settings.yaml.
         Every call is logged to ``exports/llm_log.jsonl``.
         """
         temp = temperature if temperature is not None else self._temperature
@@ -177,12 +180,28 @@ class LLMClient:
         response = ""
 
         try:
+            if self.provider == "groq":
+                raise RuntimeError("Groq selected as the provider.")
             if self._ollama_available:
                 response = await self._ollama_complete(system, user, temp)
             else:
                 raise RuntimeError("Ollama marked unavailable — skipping to Groq.")
         except Exception as ollama_exc:
-            logger.warning("Ollama failed (%s); trying Groq fallback.", ollama_exc)
+            if self.provider != "groq":
+                if not self._groq_fallback:
+                    await self._log_call(
+                        provider="ollama_failed",
+                        system=system,
+                        user=user,
+                        response="",
+                        latency_ms=int((time.monotonic() - t0) * 1000),
+                        error=str(ollama_exc),
+                    )
+                    raise RuntimeError(
+                        f"Ollama failed: {ollama_exc}. Nothing was sent to the cloud. "
+                        "Start it with `ollama serve`, or choose Groq."
+                    ) from ollama_exc
+                logger.warning("Ollama failed (%s); trying Groq fallback.", ollama_exc)
             provider_used = "groq"
             try:
                 response = await self._groq_complete(system, user, temp)

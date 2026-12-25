@@ -1,7 +1,7 @@
 # CRM Analytics Agent for Facilities Management
 
 A fully local, offline AI-powered analytics assistant for CRM data — built with Streamlit, Ollama, and pandas.
-**No data leaves the machine. No paid APIs required.**
+**By default nothing leaves the machine, and no paid API is needed.** If you choose Groq, prompts are sent to its cloud.
 
 Ask questions in plain English, get charts, pivot tables, recommendations, and weekly agenda answers — all powered by a local LLM running on your own hardware. Every answer is automatically reviewed by a critic agent and rewritten if it scores below 85/100.
 
@@ -24,7 +24,7 @@ Ask questions in plain English, get charts, pivot tables, recommendations, and w
 | **Stale data warnings** | If data is updated after an agenda answer is generated, the answer is flagged with a ⚠️ badge |
 | **Pattern memory** | High-quality code patterns (score ≥ 90) stored in `data/.cache/pattern_memory.json` and injected as few-shot examples in future queries |
 | **Query history** | Every query logged to SQLite (`tracker/crm_agent.db`); browsable in the History tab with CSV export |
-| **100% local** | Ollama as primary LLM, Groq as optional cloud fallback — switch with one env var |
+| **100% local** | Ollama as primary LLM, Groq only if you choose it |
 
 ---
 
@@ -34,7 +34,7 @@ Ask questions in plain English, get charts, pivot tables, recommendations, and w
 crm-agent/
 ├── app.py                      # Streamlit entry point (5 tabs + sidebar)
 ├── agent/
-│   ├── llm_client.py           # Ollama → Groq fallback, async-primary, JSONL logging
+│   ├── llm_client.py           # Ollama or Groq client, JSONL logging
 │   ├── query_engine.py         # English → intent → pandas → QueryResult pipeline
 │   ├── chart_generator.py      # 7 chart types, auto-saved PNGs
 │   ├── self_improver.py        # Intent-aware critic + rewriter + pattern memory
@@ -58,7 +58,7 @@ crm-agent/
 │   └── settings.yaml           # Models, thresholds, self-improvement config, paths
 ├── knowledge/
 │   └── benchmarks.yaml         # Industry benchmark values injected into LLM prompts
-└── tests/                      # 702 tests, 3 skipped
+└── tests/                      # pytest suite, models mocked
 ```
 
 ---
@@ -170,13 +170,13 @@ ollama:
 | Symptom | Fix |
 |---------|-----|
 | Sidebar shows "Ollama not reachable" | Run `ollama serve` in a terminal |
-| Queries fall back to Groq immediately | Check `ollama serve` is running; verify `http://localhost:11434` returns JSON in your browser |
+| Queries fail with "Ollama failed" | Check `ollama serve` is running; verify `http://localhost:11434` returns JSON in your browser |
 | Slow on first query | Model is loading from disk — subsequent queries are faster once the model is in memory |
 | GPU not used on Apple Silicon | Upgrade Ollama to ≥ 0.2 — Metal GPU acceleration is automatic |
 
 ---
 
-## Groq Setup (optional cloud fallback)
+## Groq Setup (optional cloud model)
 
 Groq provides free-tier API access to `llama-3.1-70b-versatile` — significantly more capable than the local 8b model for complex queries, but requires an internet connection.
 
@@ -194,7 +194,7 @@ GROQ_API_KEY=gsk_your_key_here
 LLM_PROVIDER=groq              # to default to Groq every session
 ```
 
-Or leave `LLM_PROVIDER=ollama` and Groq is used automatically only when Ollama fails or times out.
+With `LLM_PROVIDER=ollama`, nothing is sent to Groq. To fall back to Groq when Ollama fails, set `groq.fallback: true` in `config/settings.yaml`.
 
 ### Switch providers at runtime
 
@@ -202,7 +202,7 @@ The sidebar contains an **Active provider** radio button. Switching triggers a f
 
 ### Privacy note
 
-When Groq is active, your questions and short result summaries are sent to Groq's servers. Raw CRM data rows are never transmitted — only schema descriptions and answer snippets appear in prompts. See `agent/llm_client.py` for the exact prompt structure.
+When Groq is in use, your questions, table and column descriptions and result summaries are sent to Groq's servers. Those summaries can contain values from your data, such as account names, so do not use Groq with confidential records. See `agent/llm_client.py` for the exact prompt structure.
 
 ---
 
@@ -467,9 +467,9 @@ self_improvement:
 | Query history + patterns | `tracker/crm_agent.db` | Never |
 | LLM call logs (prompts + responses) | `exports/llm_log.jsonl` | Never |
 | Self-improvement training log | `exports/training_log.jsonl` | Never |
-| Questions + result summaries | Groq API (cloud) | **Only when Groq provider is active** |
+| Questions + result summaries | Groq API (cloud) | **Only if you choose Groq or turn on fallback** |
 
-Raw CRM data rows are never included in LLM prompts. Only schema descriptions, aggregated results, and answer summaries appear in prompt context.
+Prompts contain schema descriptions, results and answer summaries, which can include values from your data.
 
 ---
 
