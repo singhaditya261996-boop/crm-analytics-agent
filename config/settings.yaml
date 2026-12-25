@@ -10,6 +10,7 @@ groq:
   api_key: ''
   model: llama-3.3-70b-versatile
   enabled: true
+  fallback: false   # true = send prompts to Groq when Ollama fails
 
 llm_provider: ollama   # ollama (local, default) | groq (optional cloud fallback; sends prompts off-machine)
 

@@ -80,7 +80,10 @@ class KnowledgeManager:
         else:
             import chromadb
             Path(chroma_path).mkdir(parents=True, exist_ok=True)
-            self._chroma = chromadb.PersistentClient(path=str(chroma_path))
+            self._chroma = chromadb.PersistentClient(
+                path=str(chroma_path),
+                settings=chromadb.Settings(anonymized_telemetry=False),
+            )
 
         ef = _embedding_fn if _embedding_fn is not None else make_chroma_embedding_fn()
         collection_name = _collection_name or self.COLLECTION_NAME
